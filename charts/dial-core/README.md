@@ -1,6 +1,6 @@
 # dial-core
 
-![Version: 6.0.1](https://img.shields.io/badge/Version-6.0.1-informational?style=flat-square) ![AppVersion: 1.0](https://img.shields.io/badge/AppVersion-1.0-informational?style=flat-square)
+![Version: 6.0.2](https://img.shields.io/badge/Version-6.0.2-informational?style=flat-square) ![AppVersion: 1.0](https://img.shields.io/badge/AppVersion-1.0-informational?style=flat-square)
 
 Helm chart for dial core
 
@@ -220,7 +220,7 @@ helm install my-release dial/dial-core -f values.yaml
 | networkPolicy | object | [Documentation](https://kubernetes.io/docs/concepts/services-networking/network-policies/) | Network Policy configuration |
 | networkPolicy.allowExternal | bool | `true` | When true, server will accept connections from any source |
 | networkPolicy.allowExternalEgress | bool | `true` | Allow the pod to access any range of port and all destinations. |
-| networkPolicy.enabled | bool | `false` | Specifies whether a NetworkPolicy should be created |
+| networkPolicy.enabled | bool | `true` | Specifies whether a NetworkPolicy should be created |
 | networkPolicy.extraEgress | list | `[]` | Add extra ingress rules to the NetworkPolicy |
 | networkPolicy.extraIngress | list | `[]` | Add extra ingress rules to the NetworkPolicy |
 | networkPolicy.ingressNSMatchLabels | object | `{}` | Labels to match to allow traffic from other namespaces |
