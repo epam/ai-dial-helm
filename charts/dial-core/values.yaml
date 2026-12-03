@@ -559,7 +559,7 @@ temporary:
 # @default -- [Documentation](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
 networkPolicy:
   # -- Specifies whether a NetworkPolicy should be created
-  enabled: false
+  enabled: true
   # -- When true, server will accept connections from any source
   allowExternal: true
   # -- Allow the pod to access any range of port and all destinations.
