@@ -1,0 +1,32 @@
+annotations:
+  category: MachineLearning
+  licenses: Apache-2.0
+apiVersion: v2
+appVersion: "development"
+dependencies:
+  - name: dial-extension
+    repository: https://charts.dialx.ai
+    alias: frontend
+    condition: frontend.enabled
+    version: 3.1.1
+  - name: dial-extension
+    repository: https://charts.dialx.ai
+    alias: backend
+    condition: backend.enabled
+    version: 3.1.1
+description: Umbrella chart for DIAL Quick Apps services
+home: https://dialx.ai/
+icon: "https://docs.dialx.ai/img/favicon.ico"
+keywords:
+  - ai-dial
+kubeVersion: ">=1.23.0-0"
+maintainers:
+  - name: EPAM Systems
+    url: https://github.com/epam
+name: dial-quickapp
+sources:
+  - https://github.com/epam/ai-dial-helm/tree/main/charts/dial-quickapp
+  - https://github.com/epam/ai-dial-quickapps-frontend
+  - https://github.com/epam/ai-dial-quickapps-backend
+type: application
+version: 0.1.0

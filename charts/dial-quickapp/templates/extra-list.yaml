@@ -1,0 +1,8 @@
+{{- range .Values.extraDeploy | default (list) }}
+---
+{{- if typeIs "string" . }}
+{{ tpl . $ }}
+{{- else }}
+{{ tpl (toYaml .) $ }}
+{{- end }}
+{{- end }}
