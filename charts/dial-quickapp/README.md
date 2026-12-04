@@ -21,9 +21,10 @@ Both images use Docker Hub, inherited from the `dial-extension` default:
 `backend.image.registry` if needed.
 
 The frontend is scheduled on amd64 nodes, as specified by its source image.
-Liveness and readiness probes use `/api/health` for the frontend and `/health`
-for the backend. If the frontend `API_PREFIX` changes, update its probe paths.
-These endpoints check process health, not necessarily external dependencies.
+Liveness and readiness probes inherit `/health` from `dial-extension`. The
+frontend image's health endpoint defaults to `/api/health`; override its probe
+paths to match the configured `API_PREFIX` before deployment. Probe endpoints
+check process health, not necessarily external dependencies.
 The frontend uses the `small` resource preset and the backend uses `medium`.
 Presets include CPU limits and larger requests than the development settings;
 review sizing for your workload and test the images with the inherited
@@ -99,11 +100,7 @@ for additional parameters.
 | backend.image.repository | string | `"epam/ai-dial-quickapps-backend"` |  |
 | backend.image.tag | string | `"0.14.2"` |  |
 | backend.livenessProbe.enabled | bool | `true` |  |
-| backend.livenessProbe.failureThreshold | int | `6` |  |
-| backend.livenessProbe.timeoutSeconds | int | `5` |  |
 | backend.readinessProbe.enabled | bool | `true` |  |
-| backend.readinessProbe.failureThreshold | int | `6` |  |
-| backend.readinessProbe.timeoutSeconds | int | `5` |  |
 | backend.resourcesPreset | string | `"medium"` |  |
 | extraDeploy | list | `[]` | Additional Kubernetes resources rendered by the umbrella chart. |
 | frontend.commonLabels."app.kubernetes.io/component" | string | `"application"` |  |
@@ -111,10 +108,6 @@ for additional parameters.
 | frontend.image.repository | string | `"epam/ai-dial-quickapps-frontend"` |  |
 | frontend.image.tag | string | `"0.4.0"` |  |
 | frontend.livenessProbe.enabled | bool | `true` |  |
-| frontend.livenessProbe.httpGet.path | string | `"/api/health"` |  |
-| frontend.livenessProbe.timeoutSeconds | int | `5` |  |
 | frontend.nodeSelector."kubernetes.io/arch" | string | `"amd64"` |  |
 | frontend.readinessProbe.enabled | bool | `true` |  |
-| frontend.readinessProbe.httpGet.path | string | `"/api/health"` |  |
-| frontend.readinessProbe.timeoutSeconds | int | `5` |  |
 | frontend.resourcesPreset | string | `"small"` |  |

@@ -15,14 +15,8 @@ frontend:
     tag: "0.4.0"
   livenessProbe:
     enabled: true
-    httpGet:
-      path: /api/health
-    timeoutSeconds: 5
   readinessProbe:
     enabled: true
-    httpGet:
-      path: /api/health
-    timeoutSeconds: 5
   resourcesPreset: small
   nodeSelector:
     kubernetes.io/arch: amd64
@@ -38,10 +32,6 @@ backend:
     tag: "0.14.2"
   livenessProbe:
     enabled: true
-    timeoutSeconds: 5
-    failureThreshold: 6
   readinessProbe:
     enabled: true
-    timeoutSeconds: 5
-    failureThreshold: 6
   resourcesPreset: medium
