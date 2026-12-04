@@ -8,8 +8,6 @@ extraDeploy: []
 frontend:
   # -- Enable/disable ai-dial-quickapps-frontend
   enabled: true
-  commonLabels:
-    app.kubernetes.io/component: "application"
   image:
     repository: epam/ai-dial-quickapps-frontend
     tag: "0.4.0"
@@ -18,15 +16,11 @@ frontend:
   readinessProbe:
     enabled: true
   resourcesPreset: small
-  nodeSelector:
-    kubernetes.io/arch: amd64
 
 ### ai-dial-quickapps-backend configuration ###
 backend:
   # -- Enable/disable ai-dial-quickapps-backend
   enabled: true
-  commonLabels:
-    app.kubernetes.io/component: "application"
   image:
     repository: epam/ai-dial-quickapps-backend
     tag: "0.14.2"
