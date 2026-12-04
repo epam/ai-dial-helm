@@ -1,0 +1,16 @@
+frontend:
+  enabled: true
+  env:
+    # Base URL of the site for OAuth callbacks.
+    AUTH_CALLBACK_BASE_URL: "https://chat.example.com"
+    # DIAL Core API endpoint, following the dial chart's test fixture.
+    DIAL_CORE_URL: "http://dial-core.dial.svc.cluster.local"
+  secrets:
+    # Test-only session secret; do not use for real sessions.
+    AUTH_SESSION_SECRET: "0000000000000000000000000000000000000000000000000000000000000000"
+
+backend:
+  enabled: true
+  env:
+    # DIAL Core API endpoint, following the dial chart's test fixture.
+    DIAL_URL: "http://dial-core.dial.svc.cluster.local"
