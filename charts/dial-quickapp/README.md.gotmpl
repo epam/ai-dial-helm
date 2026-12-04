@@ -22,6 +22,13 @@ Both images use Docker Hub, inherited from the `dial-extension` default:
 `epam/ai-dial-quickapps-backend:0.14.2`. Override `frontend.image.registry` and
 `backend.image.registry` if needed.
 
+The frontend is scheduled on amd64 nodes, as specified by its source image.
+Liveness and readiness probes use `/api/health` for the frontend and `/health`
+for the backend. If the frontend `API_PREFIX` changes, update its probe paths.
+These endpoints check process health, not necessarily external dependencies.
+Both components use the `nano` resource preset; review sizing for your workload
+and test the images with the inherited container security settings.
+
 ## Prerequisites
 
 - Helm 3.8.0+
