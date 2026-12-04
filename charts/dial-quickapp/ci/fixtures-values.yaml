@@ -1,0 +1,5 @@
+backend:
+  enabled: true
+  env:
+    # DIAL Core API endpoint, following the dial chart's test fixture.
+    DIAL_URL: "http://dial-core.dial.svc.cluster.local"
