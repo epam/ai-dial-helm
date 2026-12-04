@@ -95,7 +95,7 @@ for additional parameters.
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| backend.commonLabels."app.kubernetes.io/component" | string | `"application"` |  |
+| backend.commonLabels."app.kubernetes.io/component" | string | `"backend"` |  |
 | backend.enabled | bool | `true` | Enable/disable ai-dial-quickapps-backend |
 | backend.image.repository | string | `"epam/ai-dial-quickapps-backend"` |  |
 | backend.image.tag | string | `"0.14.2"` |  |
@@ -103,11 +103,10 @@ for additional parameters.
 | backend.readinessProbe.enabled | bool | `true` |  |
 | backend.resourcesPreset | string | `"medium"` |  |
 | extraDeploy | list | `[]` | Additional Kubernetes resources rendered by the umbrella chart. |
-| frontend.commonLabels."app.kubernetes.io/component" | string | `"application"` |  |
+| frontend.commonLabels."app.kubernetes.io/component" | string | `"frontend"` |  |
 | frontend.enabled | bool | `true` | Enable/disable ai-dial-quickapps-frontend |
 | frontend.image.repository | string | `"epam/ai-dial-quickapps-frontend"` |  |
 | frontend.image.tag | string | `"0.4.0"` |  |
 | frontend.livenessProbe.enabled | bool | `true` |  |
-| frontend.nodeSelector."kubernetes.io/arch" | string | `"amd64"` |  |
 | frontend.readinessProbe.enabled | bool | `true` |  |
 | frontend.resourcesPreset | string | `"small"` |  |
