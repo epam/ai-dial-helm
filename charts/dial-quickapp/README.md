@@ -24,8 +24,10 @@ The frontend is scheduled on amd64 nodes, as specified by its source image.
 Liveness and readiness probes use `/api/health` for the frontend and `/health`
 for the backend. If the frontend `API_PREFIX` changes, update its probe paths.
 These endpoints check process health, not necessarily external dependencies.
-Both components use the `nano` resource preset; review sizing for your workload
-and test the images with the inherited container security settings.
+The frontend uses the `small` resource preset and the backend uses `medium`.
+Presets include CPU limits and larger requests than the development settings;
+review sizing for your workload and test the images with the inherited
+container security settings.
 
 ## Prerequisites
 
@@ -102,7 +104,7 @@ for additional parameters.
 | backend.readinessProbe.enabled | bool | `true` |  |
 | backend.readinessProbe.failureThreshold | int | `6` |  |
 | backend.readinessProbe.timeoutSeconds | int | `5` |  |
-| backend.resourcesPreset | string | `"nano"` |  |
+| backend.resourcesPreset | string | `"medium"` |  |
 | extraDeploy | list | `[]` | Additional Kubernetes resources rendered by the umbrella chart. |
 | frontend.commonLabels."app.kubernetes.io/component" | string | `"application"` |  |
 | frontend.enabled | bool | `true` | Enable/disable ai-dial-quickapps-frontend |
@@ -115,4 +117,4 @@ for additional parameters.
 | frontend.readinessProbe.enabled | bool | `true` |  |
 | frontend.readinessProbe.httpGet.path | string | `"/api/health"` |  |
 | frontend.readinessProbe.timeoutSeconds | int | `5` |  |
-| frontend.resourcesPreset | string | `"nano"` |  |
+| frontend.resourcesPreset | string | `"small"` |  |

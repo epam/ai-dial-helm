@@ -23,7 +23,7 @@ frontend:
     httpGet:
       path: /api/health
     timeoutSeconds: 5
-  resourcesPreset: nano
+  resourcesPreset: small
   nodeSelector:
     kubernetes.io/arch: amd64
 
@@ -44,4 +44,4 @@ backend:
     enabled: true
     timeoutSeconds: 5
     failureThreshold: 6
-  resourcesPreset: nano
+  resourcesPreset: medium
