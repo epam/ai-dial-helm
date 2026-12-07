@@ -8415,4 +8415,46 @@ entries:
     urls:
     - https://github.com/epam/ai-dial-helm/releases/download/dial-extension-1.0.0/dial-extension-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-03T12:49:46.651819266Z"
+  dial-quickapp:
+  - annotations:
+      category: MachineLearning
+      licenses: Apache-2.0
+    apiVersion: v2
+    appVersion: 0.14.2
+    created: "2026-12-07T10:54:29.093237001Z"
+    dependencies:
+    - name: common
+      repository: oci://registry-1.docker.io/bitnamicharts
+      tags:
+      - bitnami-common
+      version: 2.31.4
+    - alias: frontend
+      condition: frontend.enabled
+      name: dial-extension
+      repository: https://charts.dialx.ai
+      version: 3.1.1
+    - alias: backend
+      condition: backend.enabled
+      name: dial-extension
+      repository: https://charts.dialx.ai
+      version: 3.1.1
+    description: Umbrella chart for DIAL Quick Apps services
+    digest: abde263d754b061a0c94acf4a24cf975fb7498d550a21c90ad953693b2bb102f
+    home: https://dialx.ai/
+    icon: https://docs.dialx.ai/img/favicon.ico
+    keywords:
+    - ai-dial
+    kubeVersion: '>=1.23.0-0'
+    maintainers:
+    - name: EPAM Systems
+      url: https://github.com/epam
+    name: dial-quickapp
+    sources:
+    - https://github.com/epam/ai-dial-helm/tree/main/charts/dial-quickapp
+    - https://github.com/epam/ai-dial-quickapps-frontend
+    - https://github.com/epam/ai-dial-quickapps-backend
+    type: application
+    urls:
+    - https://github.com/epam/ai-dial-helm/releases/download/dial-quickapp-0.1.0/dial-quickapp-0.1.0.tgz
+    version: 0.1.0
+generated: "2026-12-07T10:54:29.093632197Z"
