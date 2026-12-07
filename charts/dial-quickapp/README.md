@@ -13,22 +13,15 @@ Umbrella chart for DIAL Quick Apps services
 
 No other workloads or databases are included. Each component is a separate
 `dial-extension` dependency, configured under its alias in `values.yaml`.
-Both listen on port 5000 by default. The frontend image uses version `0.4.0`;
-the backend image uses version `0.14.2`.
-Both images use Docker Hub, inherited from the `dial-extension` default:
-`epam/ai-dial-quickapps-frontend:0.4.0` and
-`epam/ai-dial-quickapps-backend:0.14.2`. Override `frontend.image.registry` and
-`backend.image.registry` if needed.
+The frontend image is `epam/ai-dial-quickapps-frontend:0.4.0` and the backend
+image is `epam/ai-dial-quickapps-backend:0.14.2`; both inherit Docker Hub from
+the `dial-extension` default.
 
-The frontend is scheduled on amd64 nodes, as specified by its source image.
-Liveness and readiness probes inherit `/health` from `dial-extension`. The
-frontend image's health endpoint defaults to `/api/health`; override its probe
-paths to match the configured `API_PREFIX` before deployment. Probe endpoints
-check process health, not necessarily external dependencies.
-The frontend uses the `small` resource preset and the backend uses `medium`.
-Presets include CPU limits and larger requests than the development settings;
-review sizing for your workload and test the images with the inherited
-container security settings.
+Liveness and readiness probes are enabled and inherit `/health`. The frontend
+image's health endpoint defaults to `/api/health`; override both frontend probe
+paths to match the configured `API_PREFIX` before deployment. The frontend uses
+the `small` resource preset and the
+backend uses `medium`; review sizing for the workload.
 
 ## Prerequisites
 
@@ -43,6 +36,7 @@ Kubernetes: `>=1.23.0-0`
 |------------|------|---------|
 | https://charts.dialx.ai | frontend(dial-extension) | 3.1.1 |
 | https://charts.dialx.ai | backend(dial-extension) | 3.1.1 |
+| oci://registry-1.docker.io/bitnamicharts | common | 2.31.4 |
 
 A functioning deployment requires external application configuration and
 services. The backend requires `DIAL_URL` pointing to DIAL Core. The frontend

@@ -4,6 +4,11 @@ annotations:
 apiVersion: v2
 appVersion: "0.14.2"
 dependencies:
+  - name: common
+    repository: oci://registry-1.docker.io/bitnamicharts
+    tags:
+      - bitnami-common
+    version: 2.31.4
   - name: dial-extension
     repository: https://charts.dialx.ai
     alias: frontend
