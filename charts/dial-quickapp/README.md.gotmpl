@@ -15,15 +15,6 @@
 
 No other workloads or databases are included. Each component is a separate
 `dial-extension` dependency, configured under its alias in `values.yaml`.
-The frontend image is `epam/ai-dial-quickapps-frontend:0.4.0` and the backend
-image is `epam/ai-dial-quickapps-backend:0.14.2`; both inherit Docker Hub from
-the `dial-extension` default.
-
-Liveness and readiness probes are enabled and inherit `/health`. The frontend
-image's health endpoint defaults to `/api/health`; override both frontend probe
-paths to match the configured `API_PREFIX` before deployment. The frontend uses
-the `small` resource preset and the
-backend uses `medium`; review sizing for the workload.
 
 ## Prerequisites
 
