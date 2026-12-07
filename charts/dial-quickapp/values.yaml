@@ -1,0 +1,35 @@
+# This umbrella chart combines dial-extension dependencies for Quick Apps.
+# Check the dependency chart for additional values and their defaults.
+
+# -- Additional Kubernetes resources rendered by the umbrella chart.
+extraDeploy: []
+
+### ai-dial-quickapps-frontend configuration ###
+frontend:
+  # -- Enable/disable ai-dial-quickapps-frontend
+  enabled: true
+  commonLabels:
+    app.kubernetes.io/component: "frontend"
+  image:
+    repository: epam/ai-dial-quickapps-frontend
+    tag: "0.4.0"
+  livenessProbe:
+    enabled: true
+  readinessProbe:
+    enabled: true
+  resourcesPreset: small
+
+### ai-dial-quickapps-backend configuration ###
+backend:
+  # -- Enable/disable ai-dial-quickapps-backend
+  enabled: true
+  commonLabels:
+    app.kubernetes.io/component: "backend"
+  image:
+    repository: epam/ai-dial-quickapps-backend
+    tag: "0.14.2"
+  livenessProbe:
+    enabled: true
+  readinessProbe:
+    enabled: true
+  resourcesPreset: medium

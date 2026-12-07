@@ -1,0 +1,16 @@
+CHART NAME: {{ .Chart.Name }}
+CHART VERSION: {{ .Chart.Version }}
+APP VERSION: {{ .Chart.AppVersion }}
+
+** Please be patient while the chart is being deployed **
+
+DIAL Quick Apps components:
+{{- if .Values.frontend.enabled }}
+- frontend
+{{- end }}
+{{- if .Values.backend.enabled }}
+- backend
+{{- end }}
+
+Ingress is disabled by default. Configure application settings and external
+services with Helm overrides before use; see the chart README.
