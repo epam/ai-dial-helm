@@ -285,4 +285,3 @@ helm install my-release dial/dial-extension -f values.yaml
 
 - **readOnlyRootFilesystem** is now set to `true` by default for enhanced security. If your application requires write access to the root filesystem, you must explicitly set `containerSecurityContext.readOnlyRootFilesystem: false` in your values.
 - **resourcesPreset** is now supported. The chart applies a default preset of `nano`. You can override this using the `resourcesPreset` parameter or by setting `resources` directly if needed.
-

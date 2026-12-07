@@ -1,6 +1,6 @@
 # dial
 
-![Version: 8.2.1](https://img.shields.io/badge/Version-8.2.1-informational?style=flat-square) ![AppVersion: 1.50.0](https://img.shields.io/badge/AppVersion-1.50.0-informational?style=flat-square)
+![Version: 8.2.1](https://img.shields.io/badge/Version-8.2.1-informational?style=flat-square) ![AppVersion: 1.51.0](https://img.shields.io/badge/AppVersion-1.51.0-informational?style=flat-square)
 
 Umbrella chart for DIAL solution
 
@@ -17,13 +17,13 @@ Kubernetes: `>=1.23.0-0`
 | Repository | Name | Version |
 |------------|------|---------|
 | https://charts.dialx.ai | core(dial-core) | 6.0.0 |
-| https://charts.dialx.ai | chat(dial-extension) | 3.2.0 |
-| https://charts.dialx.ai | themes(dial-extension) | 3.2.0 |
-| https://charts.dialx.ai | openai(dial-extension) | 3.2.0 |
-| https://charts.dialx.ai | bedrock(dial-extension) | 3.2.0 |
-| https://charts.dialx.ai | vertexai(dial-extension) | 3.2.0 |
-| https://charts.dialx.ai | dial(dial-extension) | 3.2.0 |
-| https://charts.dialx.ai | modelProvider(dial-extension) | 3.2.0 |
+| https://charts.dialx.ai | chat(dial-extension) | 3.2.1 |
+| https://charts.dialx.ai | themes(dial-extension) | 3.2.1 |
+| https://charts.dialx.ai | openai(dial-extension) | 3.2.1 |
+| https://charts.dialx.ai | bedrock(dial-extension) | 3.2.1 |
+| https://charts.dialx.ai | vertexai(dial-extension) | 3.2.1 |
+| https://charts.dialx.ai | dial(dial-extension) | 3.2.1 |
+| https://charts.dialx.ai | modelProvider(dial-extension) | 3.2.1 |
 | oci://registry-1.docker.io/bitnamicharts | common | 2.31.4 |
 
 ## Installing the Chart
@@ -84,7 +84,7 @@ helm install my-release dial/dial -f values.yaml
 | bedrock.commonLabels."app.kubernetes.io/component" | string | `"adapter"` |  |
 | bedrock.enabled | bool | `false` | Enable/disable ai-dial-adapter-bedrock |
 | bedrock.image.repository | string | `"epam/ai-dial-adapter-bedrock"` |  |
-| bedrock.image.tag | string | `"0.46.0"` |  |
+| bedrock.image.tag | string | `"0.47.0"` |  |
 | bedrock.livenessProbe.enabled | bool | `true` |  |
 | bedrock.readinessProbe.enabled | bool | `true` |  |
 | bedrock.resourcesPreset | string | `"micro"` |  |
@@ -92,7 +92,7 @@ helm install my-release dial/dial -f values.yaml
 | chat.commonLabels."app.kubernetes.io/component" | string | `"application"` |  |
 | chat.enabled | bool | `true` | Enable/disable ai-dial-chat |
 | chat.image.repository | string | `"epam/ai-dial-chat"` |  |
-| chat.image.tag | string | `"1.3.1"` |  |
+| chat.image.tag | string | `"1.4.0"` |  |
 | chat.livenessProbe.enabled | bool | `true` |  |
 | chat.livenessProbe.failureThreshold | int | `6` |  |
 | chat.livenessProbe.httpGet.path | string | `"/api/health"` |  |
@@ -101,13 +101,13 @@ helm install my-release dial/dial -f values.yaml
 | chat.readinessProbe.httpGet.path | string | `"/api/health"` |  |
 | chat.resourcesPreset | string | `"small"` |  |
 | core.enabled | bool | `true` | Enable/disable ai-dial-core |
-| core.image.tag | string | `"0.50.1"` |  |
+| core.image.tag | string | `"0.51.0"` |  |
 | core.livenessProbe.enabled | bool | `true` |  |
 | core.readinessProbe.enabled | bool | `true` |  |
 | dial.commonLabels."app.kubernetes.io/component" | string | `"adapter"` |  |
 | dial.enabled | bool | `false` | Enable/disable ai-dial-adapter-dial |
 | dial.image.repository | string | `"epam/ai-dial-adapter-dial"` |  |
-| dial.image.tag | string | `"0.21.0"` |  |
+| dial.image.tag | string | `"0.22.0"` |  |
 | dial.livenessProbe.enabled | bool | `true` |  |
 | dial.readinessProbe.enabled | bool | `true` |  |
 | dial.resourcesPreset | string | `"micro"` |  |
@@ -115,7 +115,7 @@ helm install my-release dial/dial -f values.yaml
 | modelProvider.commonLabels."app.kubernetes.io/component" | string | `"model-provider"` |  |
 | modelProvider.enabled | bool | `false` | Enable/disable ai-dial-model-provider (experimental) |
 | modelProvider.image.repository | string | `"epam/ai-dial-model-provider"` |  |
-| modelProvider.image.tag | string | `"0.1.0"` |  |
+| modelProvider.image.tag | string | `"0.2.0"` |  |
 | modelProvider.livenessProbe.enabled | bool | `true` |  |
 | modelProvider.nameOverride | string | `"model-provider"` | Resource names must be lowercase RFC 1123; the alias "modelProvider" is camelCase, so override the name |
 | modelProvider.readinessProbe.enabled | bool | `true` |  |
@@ -124,7 +124,7 @@ helm install my-release dial/dial -f values.yaml
 | openai.commonLabels."app.kubernetes.io/component" | string | `"adapter"` |  |
 | openai.enabled | bool | `false` | Enable/disable ai-dial-adapter-openai |
 | openai.image.repository | string | `"epam/ai-dial-adapter-openai"` |  |
-| openai.image.tag | string | `"0.46.0"` |  |
+| openai.image.tag | string | `"0.47.0"` |  |
 | openai.livenessProbe.enabled | bool | `true` |  |
 | openai.readinessProbe.enabled | bool | `true` |  |
 | openai.resourcesPreset | string | `"micro"` |  |
@@ -134,14 +134,14 @@ helm install my-release dial/dial -f values.yaml
 | themes.containerSecurityContext.runAsUser | int | `101` |  |
 | themes.enabled | bool | `true` | Enable/disable ai-dial-chat-themes |
 | themes.image.repository | string | `"epam/ai-dial-chat-themes"` |  |
-| themes.image.tag | string | `"0.22.0"` |  |
+| themes.image.tag | string | `"0.23.0"` |  |
 | themes.livenessProbe.enabled | bool | `true` |  |
 | themes.podSecurityContext.fsGroup | int | `101` |  |
 | themes.readinessProbe.enabled | bool | `true` |  |
 | vertexai.commonLabels."app.kubernetes.io/component" | string | `"adapter"` |  |
 | vertexai.enabled | bool | `false` | Enable/disable ai-dial-adapter-vertexai |
 | vertexai.image.repository | string | `"epam/ai-dial-adapter-vertexai"` |  |
-| vertexai.image.tag | string | `"0.42.0"` |  |
+| vertexai.image.tag | string | `"0.43.0"` |  |
 | vertexai.livenessProbe.enabled | bool | `true` |  |
 | vertexai.readinessProbe.enabled | bool | `true` |  |
 | vertexai.resourcesPreset | string | `"small"` |  |
