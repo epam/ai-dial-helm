@@ -9,7 +9,7 @@ core:
   # -- Enable/disable ai-dial-core
   enabled: true
   image:
-    tag: 0.50.1
+    tag: 0.51.0
   livenessProbe:
     enabled: true
   readinessProbe:
