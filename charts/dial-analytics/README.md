@@ -113,7 +113,7 @@ for additional settings available under each component alias.
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| adas.commonLabels."app.kubernetes.io/component" | string | `"adas"` |  |
+| adas.commonLabels."app.kubernetes.io/component" | string | `"analytics"` |  |
 | adas.enabled | bool | `true` | Enable/disable DIAL Analytics |
 | adas.extraContainerPorts[0].containerPort | int | `32010` |  |
 | adas.extraContainerPorts[0].name | string | `"grpc"` |  |
