@@ -152,6 +152,7 @@ adas:
 
 enrichment:
   env:
+    ADAS_BASE_URL: 'http://{{ .Release.Name }}-adas'
     POSTGRES_HOST: analytics-ci-postgresql
     POSTGRES_PORT: "5432"
     POSTGRES_DATABASE: enrichment
