@@ -8,6 +8,8 @@ extraDeploy: []
 adas:
   # -- Enable/disable DIAL Analytics
   enabled: true
+  commonLabels:
+    app.kubernetes.io/component: analytics
   image:
     registry: ghcr.io
     repository: epam/ai-dial-analytics
@@ -39,6 +41,8 @@ adas:
 enrichment:
   # -- Enable/disable DIAL Analytics enrichment
   enabled: true
+  commonLabels:
+    app.kubernetes.io/component: enrichment
   image:
     registry: ghcr.io
     repository: epam/ai-dial-analytics-enrichment-runner
@@ -66,6 +70,8 @@ enrichment:
 mcp:
   # -- Enable/disable DIAL Analytics MCP
   enabled: true
+  commonLabels:
+    app.kubernetes.io/component: mcp
   image:
     registry: ghcr.io
     repository: epam/ai-dial-analytics-mcp

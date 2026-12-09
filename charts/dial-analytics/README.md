@@ -113,6 +113,7 @@ for additional settings available under each component alias.
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
+| adas.commonLabels."app.kubernetes.io/component" | string | `"adas"` |  |
 | adas.enabled | bool | `true` | Enable/disable DIAL Analytics |
 | adas.extraContainerPorts[0].containerPort | int | `32010` |  |
 | adas.extraContainerPorts[0].name | string | `"grpc"` |  |
@@ -130,6 +131,7 @@ for additional settings available under each component alias.
 | adas.service.extraPorts[0].targetPort | string | `"grpc"` |  |
 | adas.startupProbe.enabled | bool | `true` |  |
 | adas.startupProbe.httpGet.path | string | `"/actuator/health"` |  |
+| enrichment.commonLabels."app.kubernetes.io/component" | string | `"enrichment"` |  |
 | enrichment.enabled | bool | `true` | Enable/disable DIAL Analytics enrichment |
 | enrichment.image.registry | string | `"ghcr.io"` |  |
 | enrichment.image.repository | string | `"epam/ai-dial-analytics-enrichment-runner"` |  |
@@ -147,6 +149,7 @@ for additional settings available under each component alias.
 | enrichment.startupProbe.httpGet.path | string | `"/actuator/health/readiness"` |  |
 | enrichment.startupProbe.initialDelaySeconds | int | `15` |  |
 | extraDeploy | list | `[]` | Additional Kubernetes resources rendered by the umbrella chart. |
+| mcp.commonLabels."app.kubernetes.io/component" | string | `"mcp"` |  |
 | mcp.containerPorts.http | int | `8000` |  |
 | mcp.customLivenessProbe.failureThreshold | int | `3` |  |
 | mcp.customLivenessProbe.periodSeconds | int | `10` |  |
