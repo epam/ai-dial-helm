@@ -1,0 +1,88 @@
+# This umbrella chart combines dial-extension dependencies for DIAL Analytics.
+# Check the dependency chart for additional values and their defaults.
+
+# -- Additional Kubernetes resources rendered by the umbrella chart.
+extraDeploy: []
+
+### DIAL Analytics configuration ###
+adas:
+  # -- Enable/disable DIAL Analytics
+  enabled: true
+  image:
+    registry: ghcr.io
+    repository: epam/ai-dial-analytics
+    tag: "0.23.0"
+  livenessProbe:
+    enabled: true
+    httpGet:
+      path: /actuator/health
+  readinessProbe:
+    enabled: true
+    httpGet:
+      path: /actuator/health
+  startupProbe:
+    enabled: true
+    httpGet:
+      path: /actuator/health
+  extraContainerPorts:
+    - name: grpc
+      containerPort: 32010
+  service:
+    extraPorts:
+      - name: grpc
+        protocol: TCP
+        targetPort: grpc
+        port: 32010
+
+### DIAL Analytics enrichment configuration ###
+enrichment:
+  # -- Enable/disable DIAL Analytics enrichment
+  enabled: true
+  image:
+    registry: ghcr.io
+    repository: epam/ai-dial-analytics-enrichment-runner
+    tag: "0.23.0"
+  livenessProbe:
+    enabled: true
+    httpGet:
+      path: /actuator/health/liveness
+    timeoutSeconds: 5
+    failureThreshold: 6
+  readinessProbe:
+    enabled: true
+    httpGet:
+      path: /actuator/health/readiness
+    timeoutSeconds: 5
+  startupProbe:
+    enabled: true
+    httpGet:
+      path: /actuator/health/readiness
+    initialDelaySeconds: 15
+    failureThreshold: 30
+
+### DIAL Analytics MCP configuration ###
+mcp:
+  # -- Enable/disable DIAL Analytics MCP
+  enabled: true
+  image:
+    registry: ghcr.io
+    repository: epam/ai-dial-analytics-mcp
+    tag: "0.24.0-rc.0"
+  customStartupProbe:
+    tcpSocket:
+      port: http
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 24
+  customLivenessProbe:
+    tcpSocket:
+      port: http
+    periodSeconds: 10
+    timeoutSeconds: 3
+    failureThreshold: 3
+  customReadinessProbe:
+    tcpSocket:
+      port: http
+    periodSeconds: 10
+    timeoutSeconds: 3
+    failureThreshold: 3
