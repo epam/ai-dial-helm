@@ -123,6 +123,7 @@ for additional settings available under each component alias.
 | adas.livenessProbe.httpGet.path | string | `"/actuator/health"` |  |
 | adas.readinessProbe.enabled | bool | `true` |  |
 | adas.readinessProbe.httpGet.path | string | `"/actuator/health"` |  |
+| adas.resourcesPreset | string | `"medium"` |  |
 | adas.service.extraPorts[0].name | string | `"grpc"` |  |
 | adas.service.extraPorts[0].port | int | `32010` |  |
 | adas.service.extraPorts[0].protocol | string | `"TCP"` |  |
@@ -140,11 +141,13 @@ for additional settings available under each component alias.
 | enrichment.readinessProbe.enabled | bool | `true` |  |
 | enrichment.readinessProbe.httpGet.path | string | `"/actuator/health/readiness"` |  |
 | enrichment.readinessProbe.timeoutSeconds | int | `5` |  |
+| enrichment.resourcesPreset | string | `"medium"` |  |
 | enrichment.startupProbe.enabled | bool | `true` |  |
 | enrichment.startupProbe.failureThreshold | int | `30` |  |
 | enrichment.startupProbe.httpGet.path | string | `"/actuator/health/readiness"` |  |
 | enrichment.startupProbe.initialDelaySeconds | int | `15` |  |
 | extraDeploy | list | `[]` | Additional Kubernetes resources rendered by the umbrella chart. |
+| mcp.containerPorts.http | int | `8000` |  |
 | mcp.customLivenessProbe.failureThreshold | int | `3` |  |
 | mcp.customLivenessProbe.periodSeconds | int | `10` |  |
 | mcp.customLivenessProbe.tcpSocket.port | string | `"http"` |  |
@@ -161,6 +164,7 @@ for additional settings available under each component alias.
 | mcp.image.registry | string | `"ghcr.io"` |  |
 | mcp.image.repository | string | `"epam/ai-dial-analytics-mcp"` |  |
 | mcp.image.tag | string | `"0.24.0-rc.0"` |  |
+| mcp.resourcesPreset | string | `"small"` |  |
 
 ## Validation
 

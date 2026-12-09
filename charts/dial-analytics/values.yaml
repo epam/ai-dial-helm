@@ -12,6 +12,7 @@ adas:
     registry: ghcr.io
     repository: epam/ai-dial-analytics
     tag: "0.23.0"
+  resourcesPreset: medium
   livenessProbe:
     enabled: true
     httpGet:
@@ -42,6 +43,7 @@ enrichment:
     registry: ghcr.io
     repository: epam/ai-dial-analytics-enrichment-runner
     tag: "0.23.0"
+  resourcesPreset: medium
   livenessProbe:
     enabled: true
     httpGet:
@@ -68,6 +70,9 @@ mcp:
     registry: ghcr.io
     repository: epam/ai-dial-analytics-mcp
     tag: "0.24.0-rc.0"
+  resourcesPreset: small
+  containerPorts:
+    http: 8000
   customStartupProbe:
     tcpSocket:
       port: http
