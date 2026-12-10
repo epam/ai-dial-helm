@@ -12,7 +12,7 @@ frontend:
     app.kubernetes.io/component: "frontend"
   image:
     repository: epam/ai-dial-quickapps-frontend
-    tag: "0.4.0"
+    tag: "0.5.0"
   livenessProbe:
     enabled: true
   readinessProbe:
@@ -27,7 +27,7 @@ backend:
     app.kubernetes.io/component: "backend"
   image:
     repository: epam/ai-dial-quickapps-backend
-    tag: "0.14.2"
+    tag: "0.15.1"
   livenessProbe:
     enabled: true
   readinessProbe:
