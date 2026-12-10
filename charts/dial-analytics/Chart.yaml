@@ -2,7 +2,7 @@ annotations:
   category: MachineLearning
   licenses: Apache-2.0
 apiVersion: v2
-appVersion: "0.23.0"
+appVersion: "0.24.0"
 dependencies:
   - name: common
     repository: oci://registry-1.docker.io/bitnamicharts
@@ -38,4 +38,4 @@ sources:
   - https://github.com/epam/ai-dial-helm/tree/main/charts/dial-analytics
   - https://github.com/epam/ai-dial-analytics-mcp
 type: application
-version: 0.1.0
+version: 0.1.1

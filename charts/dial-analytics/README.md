@@ -1,6 +1,6 @@
 # dial-analytics
 
-![Version: 0.1.0](https://img.shields.io/badge/Version-0.1.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.23.0](https://img.shields.io/badge/AppVersion-0.23.0-informational?style=flat-square)
+![Version: 0.1.1](https://img.shields.io/badge/Version-0.1.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.24.0](https://img.shields.io/badge/AppVersion-0.24.0-informational?style=flat-square)
 
 Umbrella chart for DIAL Analytics services
 
@@ -148,7 +148,7 @@ for additional settings available under each component alias.
 | adas.grpcIngress.tls | list | `[]` | TLS configuration for the gRPC ingress. |
 | adas.image.registry | string | `"ghcr.io"` |  |
 | adas.image.repository | string | `"epam/ai-dial-analytics"` |  |
-| adas.image.tag | string | `"0.23.0"` |  |
+| adas.image.tag | string | `"0.24.0"` |  |
 | adas.livenessProbe.enabled | bool | `true` |  |
 | adas.livenessProbe.httpGet.path | string | `"/actuator/health"` |  |
 | adas.readinessProbe.enabled | bool | `true` |  |
@@ -164,7 +164,7 @@ for additional settings available under each component alias.
 | enrichment.enabled | bool | `true` | Enable/disable DIAL Analytics enrichment |
 | enrichment.image.registry | string | `"ghcr.io"` |  |
 | enrichment.image.repository | string | `"epam/ai-dial-analytics-enrichment-runner"` |  |
-| enrichment.image.tag | string | `"0.23.0"` |  |
+| enrichment.image.tag | string | `"0.24.0"` |  |
 | enrichment.livenessProbe.enabled | bool | `true` |  |
 | enrichment.livenessProbe.failureThreshold | int | `6` |  |
 | enrichment.livenessProbe.httpGet.path | string | `"/actuator/health/liveness"` |  |

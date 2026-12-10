@@ -77,6 +77,29 @@ extraDeploy:
             </aes_256_gcm_siv>
           </encryption_codecs>
         </clickhouse>
+      keeper.xml: |
+        <clickhouse>
+          <keeper_server>
+            <tcp_port>9181</tcp_port>
+            <server_id>1</server_id>
+            <log_storage_path>/var/lib/clickhouse/coordination/log</log_storage_path>
+            <snapshot_storage_path>/var/lib/clickhouse/coordination/snapshots</snapshot_storage_path>
+            <raft_configuration>
+              <server><id>1</id><hostname>localhost</hostname><port>9234</port></server>
+            </raft_configuration>
+          </keeper_server>
+          <zookeeper><node><host>localhost</host><port>9181</port></node></zookeeper>
+          <macros><shard>01</shard><replica>chi-0</replica></macros>
+        </clickhouse>
+      replicated-only.xml: |
+        <clickhouse>
+          <profiles><default>
+            <database_replicated_allow_only_replicated_engine>1</database_replicated_allow_only_replicated_engine>
+          </default></profiles>
+        </clickhouse>
+      replicated-default.sql: |
+        DROP DATABASE IF EXISTS default SYNC;
+        CREATE DATABASE default ENGINE = Replicated('/clickhouse/databases/default', '{shard}', '{replica}');
   - apiVersion: v1
     kind: Service
     metadata:
@@ -128,6 +151,18 @@ extraDeploy:
                 - name: config
                   mountPath: /etc/clickhouse-server/config.d/encryption.xml
                   subPath: encryption.xml
+                  readOnly: true
+                - name: config
+                  mountPath: /etc/clickhouse-server/config.d/keeper.xml
+                  subPath: keeper.xml
+                  readOnly: true
+                - name: config
+                  mountPath: /etc/clickhouse-server/users.d/replicated-only.xml
+                  subPath: replicated-only.xml
+                  readOnly: true
+                - name: config
+                  mountPath: /docker-entrypoint-initdb.d/replicated-default.sql
+                  subPath: replicated-default.sql
                   readOnly: true
           volumes:
             - name: data
