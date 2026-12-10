@@ -16,7 +16,7 @@ Kubernetes: `>=1.23.0-0`
 
 | Repository | Name | Version |
 |------------|------|---------|
-| https://charts.dialx.ai | core(dial-core) | 6.0.0 |
+| https://charts.dialx.ai | core(dial-core) | 6.0.2 |
 | https://charts.dialx.ai | chat(dial-extension) | 3.2.1 |
 | https://charts.dialx.ai | themes(dial-extension) | 3.2.1 |
 | https://charts.dialx.ai | openai(dial-extension) | 3.2.1 |
