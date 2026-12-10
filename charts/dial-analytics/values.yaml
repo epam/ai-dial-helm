@@ -1,0 +1,122 @@
+# This umbrella chart combines dial-extension dependencies for DIAL Analytics.
+# Check the dependency chart for additional values and their defaults.
+
+# -- Additional Kubernetes resources rendered by the umbrella chart.
+extraDeploy: []
+
+### DIAL Analytics configuration ###
+adas:
+  # -- Enable/disable DIAL Analytics
+  enabled: true
+  commonLabels:
+    app.kubernetes.io/component: analytics
+  # -- Optional separate ingress for the ADAS gRPC service.
+  grpcIngress:
+    # -- Enable the ADAS gRPC ingress.
+    enabled: false
+    # -- Path type for the ingress.
+    pathType: Prefix
+    # -- Ingress class for gRPC traffic.
+    ingressClassName: ""
+    # -- Path for gRPC traffic.
+    path: /
+    # -- Controller-specific annotations, such as a gRPC backend protocol.
+    annotations: {}
+    # -- Override the backend service name.
+    serviceName: ""
+    # -- Override the backend service port (name or number); defaults to 32010.
+    servicePort: ""
+    # -- Hostnames for the gRPC ingress.
+    hosts:
+      - dial-extension.local
+    # -- TLS configuration for the gRPC ingress.
+    tls: []
+    # -- Additional paths for each host.
+    extraPaths: []
+    # -- Additional ingress rules.
+    extraRules: []
+  image:
+    registry: ghcr.io
+    repository: epam/ai-dial-analytics
+    tag: "0.23.0"
+  resourcesPreset: medium
+  livenessProbe:
+    enabled: true
+    httpGet:
+      path: /actuator/health
+  readinessProbe:
+    enabled: true
+    httpGet:
+      path: /actuator/health
+  startupProbe:
+    enabled: true
+    httpGet:
+      path: /actuator/health
+  extraContainerPorts:
+    - name: grpc
+      containerPort: 32010
+  service:
+    extraPorts:
+      - name: grpc
+        protocol: TCP
+        targetPort: grpc
+        port: 32010
+
+### DIAL Analytics enrichment configuration ###
+enrichment:
+  # -- Enable/disable DIAL Analytics enrichment
+  enabled: true
+  commonLabels:
+    app.kubernetes.io/component: enrichment
+  image:
+    registry: ghcr.io
+    repository: epam/ai-dial-analytics-enrichment-runner
+    tag: "0.23.0"
+  resourcesPreset: medium
+  livenessProbe:
+    enabled: true
+    httpGet:
+      path: /actuator/health/liveness
+    timeoutSeconds: 5
+    failureThreshold: 6
+  readinessProbe:
+    enabled: true
+    httpGet:
+      path: /actuator/health/readiness
+    timeoutSeconds: 5
+  startupProbe:
+    enabled: true
+    httpGet:
+      path: /actuator/health/readiness
+    initialDelaySeconds: 15
+    failureThreshold: 30
+
+### DIAL Analytics MCP configuration ###
+mcp:
+  # -- Enable/disable DIAL Analytics MCP
+  enabled: true
+  commonLabels:
+    app.kubernetes.io/component: mcp
+  image:
+    registry: ghcr.io
+    repository: epam/ai-dial-analytics-mcp
+    tag: "0.24.1"
+  resourcesPreset: small
+  customStartupProbe:
+    tcpSocket:
+      port: http
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 24
+  customLivenessProbe:
+    tcpSocket:
+      port: http
+    periodSeconds: 10
+    timeoutSeconds: 3
+    failureThreshold: 3
+  customReadinessProbe:
+    tcpSocket:
+      port: http
+    periodSeconds: 10
+    timeoutSeconds: 3
+    failureThreshold: 3

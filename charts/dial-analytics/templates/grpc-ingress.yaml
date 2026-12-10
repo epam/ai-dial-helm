@@ -1,0 +1,46 @@
+{{- if and .Values.adas.enabled .Values.adas.grpcIngress.enabled }}
+{{- $ingress := .Values.adas.grpcIngress }}
+{{- $adas := .Subcharts.adas }}
+{{- $serviceName := $ingress.serviceName | default (include "common.names.fullname" $adas) }}
+{{- $servicePort := $ingress.servicePort | default 32010 }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ printf "%s-grpc" (include "common.names.fullname" $adas) | trunc 63 | trimSuffix "-" }}
+  namespace: {{ include "common.names.namespace" $adas | quote }}
+  labels: {{- include "common.labels.standard" (dict "customLabels" .Values.adas.commonLabels "context" $adas) | nindent 4 }}
+  {{- if or $ingress.annotations .Values.adas.commonAnnotations }}
+  {{- $annotations := merge (deepCopy $ingress.annotations) .Values.adas.commonAnnotations }}
+  annotations: {{- include "common.tplvalues.render" (dict "value" $annotations "context" $adas) | nindent 4 }}
+  {{- end }}
+spec:
+  {{- with $ingress.ingressClassName }}
+  ingressClassName: {{ . | quote }}
+  {{- end }}
+  {{- with $ingress.tls }}
+  tls: {{- include "common.tplvalues.render" (dict "value" . "context" $adas) | nindent 4 }}
+  {{- end }}
+  rules:
+    {{- range $ingress.hosts }}
+    - host: {{ tpl . $ | quote }}
+      http:
+        paths:
+          {{- with $ingress.extraPaths }}
+          {{- toYaml . | nindent 10 }}
+          {{- end }}
+          - path: {{ $ingress.path | quote }}
+            pathType: {{ $ingress.pathType }}
+            backend:
+              service:
+                name: {{ $serviceName }}
+                port:
+                  {{- if typeIs "string" $servicePort }}
+                  name: {{ $servicePort }}
+                  {{- else }}
+                  number: {{ $servicePort | int }}
+                  {{- end }}
+    {{- end }}
+    {{- with $ingress.extraRules }}
+    {{- include "common.tplvalues.render" (dict "value" . "context" $adas) | nindent 4 }}
+    {{- end }}
+{{- end }}
