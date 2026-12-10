@@ -6737,6 +6737,51 @@ entries:
       category: MachineLearning
       licenses: Apache-2.0
     apiVersion: v2
+    appVersion: 0.24.0
+    created: "2026-12-10T15:52:21.125228962Z"
+    dependencies:
+    - name: common
+      repository: oci://registry-1.docker.io/bitnamicharts
+      tags:
+      - bitnami-common
+      version: 2.31.4
+    - alias: adas
+      condition: adas.enabled
+      name: dial-extension
+      repository: https://charts.dialx.ai
+      version: 3.2.1
+    - alias: enrichment
+      condition: enrichment.enabled
+      name: dial-extension
+      repository: https://charts.dialx.ai
+      version: 3.2.1
+    - alias: mcp
+      condition: mcp.enabled
+      name: dial-extension
+      repository: https://charts.dialx.ai
+      version: 3.2.1
+    description: Umbrella chart for DIAL Analytics services
+    digest: 338e258dc52f69f8fe4bbea957da54ca4da5107388e7cec1b5d0cea2e2c02dad
+    home: https://dialx.ai/
+    icon: https://docs.dialx.ai/img/favicon.ico
+    keywords:
+    - ai-dial
+    kubeVersion: '>=1.23.0-0'
+    maintainers:
+    - name: EPAM Systems
+      url: https://github.com/epam
+    name: dial-analytics
+    sources:
+    - https://github.com/epam/ai-dial-helm/tree/main/charts/dial-analytics
+    - https://github.com/epam/ai-dial-analytics-mcp
+    type: application
+    urls:
+    - https://github.com/epam/ai-dial-helm/releases/download/dial-analytics-0.1.1/dial-analytics-0.1.1.tgz
+    version: 0.1.1
+  - annotations:
+      category: MachineLearning
+      licenses: Apache-2.0
+    apiVersion: v2
     appVersion: 0.23.0
     created: "2026-12-10T14:12:00.856738838Z"
     dependencies:
@@ -8655,4 +8700,4 @@ entries:
     urls:
     - https://github.com/epam/ai-dial-helm/releases/download/dial-quickapp-0.1.0/dial-quickapp-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-10T14:12:00.857025579Z"
+generated: "2026-12-10T15:52:21.125515735Z"
