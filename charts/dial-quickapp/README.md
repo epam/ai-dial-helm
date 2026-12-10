@@ -1,6 +1,6 @@
 # dial-quickapp
 
-![Version: 0.1.0](https://img.shields.io/badge/Version-0.1.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.14.2](https://img.shields.io/badge/AppVersion-0.14.2-informational?style=flat-square)
+![Version: 0.2.0](https://img.shields.io/badge/Version-0.2.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.15.0](https://img.shields.io/badge/AppVersion-0.15.0-informational?style=flat-square)
 
 Umbrella chart for DIAL Quick Apps services
 
@@ -25,8 +25,8 @@ Kubernetes: `>=1.23.0-0`
 
 | Repository | Name | Version |
 |------------|------|---------|
-| https://charts.dialx.ai | frontend(dial-extension) | 3.1.1 |
-| https://charts.dialx.ai | backend(dial-extension) | 3.1.1 |
+| https://charts.dialx.ai | frontend(dial-extension) | 3.2.1 |
+| https://charts.dialx.ai | backend(dial-extension) | 3.2.1 |
 | oci://registry-1.docker.io/bitnamicharts | common | 2.31.4 |
 
 A functioning deployment requires external application configuration and
@@ -83,7 +83,7 @@ for additional parameters.
 | backend.commonLabels."app.kubernetes.io/component" | string | `"backend"` |  |
 | backend.enabled | bool | `true` | Enable/disable ai-dial-quickapps-backend |
 | backend.image.repository | string | `"epam/ai-dial-quickapps-backend"` |  |
-| backend.image.tag | string | `"0.14.2"` |  |
+| backend.image.tag | string | `"0.15.1"` |  |
 | backend.livenessProbe.enabled | bool | `true` |  |
 | backend.readinessProbe.enabled | bool | `true` |  |
 | backend.resourcesPreset | string | `"medium"` |  |
@@ -91,7 +91,7 @@ for additional parameters.
 | frontend.commonLabels."app.kubernetes.io/component" | string | `"frontend"` |  |
 | frontend.enabled | bool | `true` | Enable/disable ai-dial-quickapps-frontend |
 | frontend.image.repository | string | `"epam/ai-dial-quickapps-frontend"` |  |
-| frontend.image.tag | string | `"0.4.0"` |  |
+| frontend.image.tag | string | `"0.5.0"` |  |
 | frontend.livenessProbe.enabled | bool | `true` |  |
 | frontend.readinessProbe.enabled | bool | `true` |  |
 | frontend.resourcesPreset | string | `"small"` |  |
