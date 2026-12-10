@@ -14,14 +14,12 @@ Umbrella chart for DIAL Analytics services
 
 Each component is configured under its alias in `values.yaml` and uses the
 `dial-extension` chart. No databases are included in the default installation.
-The default MCP image is the stable `0.24.1` release; compatibility with the
-other components must be verified for the deployment.
 
 ## Prerequisites
 
 - Helm 3.8.0+
-- A reachable PostgreSQL instance for analytics and enrichment (CI tests `postgres:16-alpine`)
-- A reachable ClickHouse instance for analytics (CI tests `clickhouse/clickhouse-server:26.8`)
+- A reachable PostgreSQL instance for analytics and enrichment (CI uses `postgres:18.7-alpine`)
+- A reachable ClickHouse instance for analytics (CI uses `clickhouse/clickhouse-server:26.3.24.4-alpine`)
 
 ## Requirements
 
@@ -181,7 +179,6 @@ for additional settings available under each component alias.
 | enrichment.startupProbe.initialDelaySeconds | int | `15` |  |
 | extraDeploy | list | `[]` | Additional Kubernetes resources rendered by the umbrella chart. |
 | mcp.commonLabels."app.kubernetes.io/component" | string | `"mcp"` |  |
-| mcp.containerPorts.http | int | `8000` |  |
 | mcp.customLivenessProbe.failureThreshold | int | `3` |  |
 | mcp.customLivenessProbe.periodSeconds | int | `10` |  |
 | mcp.customLivenessProbe.tcpSocket.port | string | `"http"` |  |
@@ -195,7 +192,6 @@ for additional settings available under each component alias.
 | mcp.customStartupProbe.tcpSocket.port | string | `"http"` |  |
 | mcp.customStartupProbe.timeoutSeconds | int | `3` |  |
 | mcp.enabled | bool | `true` | Enable/disable DIAL Analytics MCP |
-| mcp.env.FASTMCP_PORT | string | `"8000"` |  |
 | mcp.image.registry | string | `"ghcr.io"` |  |
 | mcp.image.repository | string | `"epam/ai-dial-analytics-mcp"` |  |
 | mcp.image.tag | string | `"0.24.1"` |  |
