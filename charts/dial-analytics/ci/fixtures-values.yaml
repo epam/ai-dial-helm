@@ -158,8 +158,3 @@ enrichment:
     POSTGRES_DATABASE: enrichment
     POSTGRES_DATASOURCE_USERNAME: analytics
     POSTGRES_DATASOURCE_PASSWORD: ci-only-password
-
-# The MCP image in this test listens on 5000, regardless of the declared port.
-mcp:
-  containerPorts:
-    http: 5000

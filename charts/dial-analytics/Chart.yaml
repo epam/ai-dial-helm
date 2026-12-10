@@ -13,17 +13,17 @@ dependencies:
     repository: https://charts.dialx.ai
     alias: adas
     condition: adas.enabled
-    version: 3.2.0
+    version: 3.2.1
   - name: dial-extension
     repository: https://charts.dialx.ai
     alias: enrichment
     condition: enrichment.enabled
-    version: 3.2.0
+    version: 3.2.1
   - name: dial-extension
     repository: https://charts.dialx.ai
     alias: mcp
     condition: mcp.enabled
-    version: 3.2.0
+    version: 3.2.1
 description: Umbrella chart for DIAL Analytics services
 home: https://dialx.ai/
 icon: "https://docs.dialx.ai/img/favicon.ico"

@@ -4,6 +4,19 @@
 # -- Additional Kubernetes resources rendered by the umbrella chart.
 extraDeploy: []
 
+# -- Optional separate ingress for the ADAS gRPC service.
+grpcIngress:
+  # -- Enable the ADAS gRPC ingress. Configure a gRPC-capable controller and host.
+  enabled: false
+  # -- Ingress class for gRPC traffic.
+  ingressClassName: ""
+  # -- Hostname for gRPC traffic; required when enabled.
+  host: ""
+  # -- Controller-specific annotations, such as a gRPC backend protocol.
+  annotations: {}
+  # -- TLS configuration for the gRPC ingress.
+  tls: []
+
 ### DIAL Analytics configuration ###
 adas:
   # -- Enable/disable DIAL Analytics
@@ -75,7 +88,9 @@ mcp:
   image:
     registry: ghcr.io
     repository: epam/ai-dial-analytics-mcp
-    tag: "0.24.0-rc.0"
+    tag: "0.24.1"
+  env:
+    FASTMCP_PORT: "8000"
   resourcesPreset: small
   containerPorts:
     http: 8000

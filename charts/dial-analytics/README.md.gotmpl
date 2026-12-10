@@ -15,15 +15,15 @@
 | `mcp` | Analytics MCP | Enabled |
 
 Each component is configured under its alias in `values.yaml` and uses the
-`dial-extension` chart. No databases are included. The public MCP image is a
-release candidate and has not been verified for compatibility with the other
-components.
+`dial-extension` chart. No databases are included in the default installation.
+The default MCP image is the stable `0.24.1` release; compatibility with the
+other components must be verified for the deployment.
 
 ## Prerequisites
 
 - Helm 3.8.0+
-- A reachable PostgreSQL 13+ instance for analytics and enrichment
-- A reachable ClickHouse 26.3+ instance for analytics
+- A reachable PostgreSQL instance for analytics and enrichment (CI tests `postgres:16-alpine`)
+- A reachable ClickHouse instance for analytics (CI tests `clickhouse/clickhouse-server:26.8`)
 
 {{ template "chart.requirementsSection" . }}
 
@@ -75,10 +75,27 @@ and ingress controllers are needed only when those integrations are enabled.
 The reference deployments use development images; verify configuration and
 compatibility against the versions selected in this chart.
 
-Ingress is disabled by the dependency default; the ADAS gRPC port is available
-through its Kubernetes Service. This chart does not configure gRPC ingress or
-public URLs. Check the dependency's inherited NetworkPolicy settings for your
-cluster.
+HTTP ingress is disabled by default. Configure each component's `ingress` values
+(e.g. `adas.ingress`) to enable the dependency's HTTP ingress. ADAS also exposes
+its gRPC port through the Kubernetes Service. To expose it separately, enable
+`grpcIngress` and configure a gRPC-capable ingress controller, hostname and TLS.
+For example, with an NGINX controller:
+
+```yaml
+grpcIngress:
+  enabled: true
+  ingressClassName: nginx
+  host: grpc.example.com
+  annotations:
+    nginx.ingress.kubernetes.io/backend-protocol: "GRPC"
+  tls:
+    - hosts: [grpc.example.com]
+      secretName: grpc-example-com-tls
+```
+
+Controller-specific configuration may differ. Use separate ingress resources for
+HTTP and gRPC when the controller applies the backend protocol per ingress. Check
+the dependency's inherited NetworkPolicy settings for your cluster.
 
 ## Installing the Chart
 

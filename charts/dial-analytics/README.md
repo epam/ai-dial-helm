@@ -13,15 +13,15 @@ Umbrella chart for DIAL Analytics services
 | `mcp` | Analytics MCP | Enabled |
 
 Each component is configured under its alias in `values.yaml` and uses the
-`dial-extension` chart. No databases are included. The public MCP image is a
-release candidate and has not been verified for compatibility with the other
-components.
+`dial-extension` chart. No databases are included in the default installation.
+The default MCP image is the stable `0.24.1` release; compatibility with the
+other components must be verified for the deployment.
 
 ## Prerequisites
 
 - Helm 3.8.0+
-- A reachable PostgreSQL 13+ instance for analytics and enrichment
-- A reachable ClickHouse 26.3+ instance for analytics
+- A reachable PostgreSQL instance for analytics and enrichment (CI tests `postgres:16-alpine`)
+- A reachable ClickHouse instance for analytics (CI tests `clickhouse/clickhouse-server:26.8`)
 
 ## Requirements
 
@@ -29,9 +29,9 @@ Kubernetes: `>=1.23.0-0`
 
 | Repository | Name | Version |
 |------------|------|---------|
-| https://charts.dialx.ai | adas(dial-extension) | 3.2.0 |
-| https://charts.dialx.ai | enrichment(dial-extension) | 3.2.0 |
-| https://charts.dialx.ai | mcp(dial-extension) | 3.2.0 |
+| https://charts.dialx.ai | adas(dial-extension) | 3.2.1 |
+| https://charts.dialx.ai | enrichment(dial-extension) | 3.2.1 |
+| https://charts.dialx.ai | mcp(dial-extension) | 3.2.1 |
 | oci://registry-1.docker.io/bitnamicharts | common | 2.31.4 |
 
 ### External services and configuration
@@ -82,10 +82,27 @@ and ingress controllers are needed only when those integrations are enabled.
 The reference deployments use development images; verify configuration and
 compatibility against the versions selected in this chart.
 
-Ingress is disabled by the dependency default; the ADAS gRPC port is available
-through its Kubernetes Service. This chart does not configure gRPC ingress or
-public URLs. Check the dependency's inherited NetworkPolicy settings for your
-cluster.
+HTTP ingress is disabled by default. Configure each component's `ingress` values
+(e.g. `adas.ingress`) to enable the dependency's HTTP ingress. ADAS also exposes
+its gRPC port through the Kubernetes Service. To expose it separately, enable
+`grpcIngress` and configure a gRPC-capable ingress controller, hostname and TLS.
+For example, with an NGINX controller:
+
+```yaml
+grpcIngress:
+  enabled: true
+  ingressClassName: nginx
+  host: grpc.example.com
+  annotations:
+    nginx.ingress.kubernetes.io/backend-protocol: "GRPC"
+  tls:
+    - hosts: [grpc.example.com]
+      secretName: grpc-example-com-tls
+```
+
+Controller-specific configuration may differ. Use separate ingress resources for
+HTTP and gRPC when the controller applies the backend protocol per ingress. Check
+the dependency's inherited NetworkPolicy settings for your cluster.
 
 ## Installing the Chart
 
@@ -149,6 +166,12 @@ for additional settings available under each component alias.
 | enrichment.startupProbe.httpGet.path | string | `"/actuator/health/readiness"` |  |
 | enrichment.startupProbe.initialDelaySeconds | int | `15` |  |
 | extraDeploy | list | `[]` | Additional Kubernetes resources rendered by the umbrella chart. |
+| grpcIngress | object | `{"annotations":{},"enabled":false,"host":"","ingressClassName":"","tls":[]}` | Optional separate ingress for the ADAS gRPC service. |
+| grpcIngress.annotations | object | `{}` | Controller-specific annotations, such as a gRPC backend protocol. |
+| grpcIngress.enabled | bool | `false` | Enable the ADAS gRPC ingress. Configure a gRPC-capable controller and host. |
+| grpcIngress.host | string | `""` | Hostname for gRPC traffic; required when enabled. |
+| grpcIngress.ingressClassName | string | `""` | Ingress class for gRPC traffic. |
+| grpcIngress.tls | list | `[]` | TLS configuration for the gRPC ingress. |
 | mcp.commonLabels."app.kubernetes.io/component" | string | `"mcp"` |  |
 | mcp.containerPorts.http | int | `8000` |  |
 | mcp.customLivenessProbe.failureThreshold | int | `3` |  |
@@ -164,9 +187,10 @@ for additional settings available under each component alias.
 | mcp.customStartupProbe.tcpSocket.port | string | `"http"` |  |
 | mcp.customStartupProbe.timeoutSeconds | int | `3` |  |
 | mcp.enabled | bool | `true` | Enable/disable DIAL Analytics MCP |
+| mcp.env.FASTMCP_PORT | string | `"8000"` |  |
 | mcp.image.registry | string | `"ghcr.io"` |  |
 | mcp.image.repository | string | `"epam/ai-dial-analytics-mcp"` |  |
-| mcp.image.tag | string | `"0.24.0-rc.0"` |  |
+| mcp.image.tag | string | `"0.24.1"` |  |
 | mcp.resourcesPreset | string | `"small"` |  |
 
 ## Validation
