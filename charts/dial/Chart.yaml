@@ -2,7 +2,7 @@ annotations:
   category: MachineLearning
   licenses: Apache-2.0
 apiVersion: v2
-appVersion: "1.50.0"
+appVersion: "1.51.0"
 dependencies:
   - name: common
     repository: oci://registry-1.docker.io/bitnamicharts
@@ -13,42 +13,42 @@ dependencies:
     repository: https://charts.dialx.ai
     alias: core
     condition: core.enabled
-    version: 6.0.0
+    version: 6.0.2
   - name: dial-extension
     repository: https://charts.dialx.ai
     alias: chat
     condition: chat.enabled
-    version: 3.2.0
+    version: 3.2.1
   - name: dial-extension
     repository: https://charts.dialx.ai
     alias: themes
     condition: themes.enabled
-    version: 3.2.0
+    version: 3.2.1
   - name: dial-extension
     repository: https://charts.dialx.ai
     alias: openai
     condition: openai.enabled
-    version: 3.2.0
+    version: 3.2.1
   - name: dial-extension
     repository: https://charts.dialx.ai
     alias: bedrock
     condition: bedrock.enabled
-    version: 3.2.0
+    version: 3.2.1
   - name: dial-extension
     repository: https://charts.dialx.ai
     alias: vertexai
     condition: vertexai.enabled
-    version: 3.2.0
+    version: 3.2.1
   - name: dial-extension
     repository: https://charts.dialx.ai
     alias: dial
     condition: dial.enabled
-    version: 3.2.0
+    version: 3.2.1
   - name: dial-extension
     repository: https://charts.dialx.ai
     alias: modelProvider
     condition: modelProvider.enabled
-    version: 3.2.0
+    version: 3.2.1
 description: Umbrella chart for DIAL solution
 home: https://dialx.ai/
 icon: "https://docs.dialx.ai/img/favicon.ico"
@@ -61,4 +61,4 @@ maintainers:
 name: dial
 sources:
   - https://github.com/epam/ai-dial-helm/tree/main/charts/dial
-version: 8.2.1
+version: 8.3.0

@@ -1,6 +1,9 @@
 # dial-extension
 
-![Version: 3.2.1](https://img.shields.io/badge/Version-3.2.1-informational?style=flat-square) ![AppVersion: 1.0](https://img.shields.io/badge/AppVersion-1.0-informational?style=flat-square)
+
+
+
+![Version: 3.2.1](https://img.shields.io/badge/Version-3.2.1-informational?style=flat-square) ![AppVersion: 1.0](https://img.shields.io/badge/AppVersion-1.0-informational?style=flat-square) 
 
 Helm chart for dial extensions
 
@@ -285,4 +288,3 @@ helm install my-release dial/dial-extension -f values.yaml
 
 - **readOnlyRootFilesystem** is now set to `true` by default for enhanced security. If your application requires write access to the root filesystem, you must explicitly set `containerSecurityContext.readOnlyRootFilesystem: false` in your values.
 - **resourcesPreset** is now supported. The chart applies a default preset of `nano`. You can override this using the `resourcesPreset` parameter or by setting `resources` directly if needed.
-
