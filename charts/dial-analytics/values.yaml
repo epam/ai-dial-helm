@@ -38,7 +38,7 @@ adas:
   image:
     registry: ghcr.io
     repository: epam/ai-dial-analytics
-    tag: "0.23.0"
+    tag: "0.24.0"
   resourcesPreset: medium
   livenessProbe:
     enabled: true
@@ -71,7 +71,7 @@ enrichment:
   image:
     registry: ghcr.io
     repository: epam/ai-dial-analytics-enrichment-runner
-    tag: "0.23.0"
+    tag: "0.24.0"
   resourcesPreset: medium
   livenessProbe:
     enabled: true
