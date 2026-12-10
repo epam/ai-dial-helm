@@ -78,19 +78,21 @@ compatibility against the versions selected in this chart.
 HTTP ingress is disabled by default. Configure each component's `ingress` values
 (e.g. `adas.ingress`) to enable the dependency's HTTP ingress. ADAS also exposes
 its gRPC port through the Kubernetes Service. To expose it separately, enable
-`grpcIngress` and configure a gRPC-capable ingress controller, hostname and TLS.
+`adas.grpcIngress` and configure a gRPC-capable ingress controller, hostname and TLS.
 For example, with an NGINX controller:
 
 ```yaml
-grpcIngress:
-  enabled: true
-  ingressClassName: nginx
-  host: grpc.example.com
-  annotations:
-    nginx.ingress.kubernetes.io/backend-protocol: "GRPC"
-  tls:
-    - hosts: [grpc.example.com]
-      secretName: grpc-example-com-tls
+adas:
+  grpcIngress:
+    enabled: true
+    ingressClassName: nginx
+    hosts:
+      - grpc.example.com
+    annotations:
+      nginx.ingress.kubernetes.io/backend-protocol: "GRPC"
+    tls:
+      - hosts: [grpc.example.com]
+        secretName: grpc-example-com-tls
 ```
 
 Controller-specific configuration may differ. Use separate ingress resources for

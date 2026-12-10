@@ -4,25 +4,37 @@
 # -- Additional Kubernetes resources rendered by the umbrella chart.
 extraDeploy: []
 
-# -- Optional separate ingress for the ADAS gRPC service.
-grpcIngress:
-  # -- Enable the ADAS gRPC ingress. Configure a gRPC-capable controller and host.
-  enabled: false
-  # -- Ingress class for gRPC traffic.
-  ingressClassName: ""
-  # -- Hostname for gRPC traffic; required when enabled.
-  host: ""
-  # -- Controller-specific annotations, such as a gRPC backend protocol.
-  annotations: {}
-  # -- TLS configuration for the gRPC ingress.
-  tls: []
-
 ### DIAL Analytics configuration ###
 adas:
   # -- Enable/disable DIAL Analytics
   enabled: true
   commonLabels:
     app.kubernetes.io/component: analytics
+  # -- Optional separate ingress for the ADAS gRPC service.
+  grpcIngress:
+    # -- Enable the ADAS gRPC ingress.
+    enabled: false
+    # -- Path type for the ingress.
+    pathType: Prefix
+    # -- Ingress class for gRPC traffic.
+    ingressClassName: ""
+    # -- Path for gRPC traffic.
+    path: /
+    # -- Controller-specific annotations, such as a gRPC backend protocol.
+    annotations: {}
+    # -- Override the backend service name.
+    serviceName: ""
+    # -- Override the backend service port (name or number); defaults to 32010.
+    servicePort: ""
+    # -- Hostnames for the gRPC ingress.
+    hosts:
+      - dial-extension.local
+    # -- TLS configuration for the gRPC ingress.
+    tls: []
+    # -- Additional paths for each host.
+    extraPaths: []
+    # -- Additional ingress rules.
+    extraRules: []
   image:
     registry: ghcr.io
     repository: epam/ai-dial-analytics
@@ -89,11 +101,7 @@ mcp:
     registry: ghcr.io
     repository: epam/ai-dial-analytics-mcp
     tag: "0.24.1"
-  env:
-    FASTMCP_PORT: "8000"
   resourcesPreset: small
-  containerPorts:
-    http: 8000
   customStartupProbe:
     tcpSocket:
       port: http

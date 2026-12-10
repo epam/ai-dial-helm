@@ -85,19 +85,21 @@ compatibility against the versions selected in this chart.
 HTTP ingress is disabled by default. Configure each component's `ingress` values
 (e.g. `adas.ingress`) to enable the dependency's HTTP ingress. ADAS also exposes
 its gRPC port through the Kubernetes Service. To expose it separately, enable
-`grpcIngress` and configure a gRPC-capable ingress controller, hostname and TLS.
+`adas.grpcIngress` and configure a gRPC-capable ingress controller, hostname and TLS.
 For example, with an NGINX controller:
 
 ```yaml
-grpcIngress:
-  enabled: true
-  ingressClassName: nginx
-  host: grpc.example.com
-  annotations:
-    nginx.ingress.kubernetes.io/backend-protocol: "GRPC"
-  tls:
-    - hosts: [grpc.example.com]
-      secretName: grpc-example-com-tls
+adas:
+  grpcIngress:
+    enabled: true
+    ingressClassName: nginx
+    hosts:
+      - grpc.example.com
+    annotations:
+      nginx.ingress.kubernetes.io/backend-protocol: "GRPC"
+    tls:
+      - hosts: [grpc.example.com]
+        secretName: grpc-example-com-tls
 ```
 
 Controller-specific configuration may differ. Use separate ingress resources for
@@ -134,6 +136,18 @@ for additional settings available under each component alias.
 | adas.enabled | bool | `true` | Enable/disable DIAL Analytics |
 | adas.extraContainerPorts[0].containerPort | int | `32010` |  |
 | adas.extraContainerPorts[0].name | string | `"grpc"` |  |
+| adas.grpcIngress | object | `{"annotations":{},"enabled":false,"extraPaths":[],"extraRules":[],"hosts":["dial-extension.local"],"ingressClassName":"","path":"/","pathType":"Prefix","serviceName":"","servicePort":"","tls":[]}` | Optional separate ingress for the ADAS gRPC service. |
+| adas.grpcIngress.annotations | object | `{}` | Controller-specific annotations, such as a gRPC backend protocol. |
+| adas.grpcIngress.enabled | bool | `false` | Enable the ADAS gRPC ingress. |
+| adas.grpcIngress.extraPaths | list | `[]` | Additional paths for each host. |
+| adas.grpcIngress.extraRules | list | `[]` | Additional ingress rules. |
+| adas.grpcIngress.hosts | list | `["dial-extension.local"]` | Hostnames for the gRPC ingress. |
+| adas.grpcIngress.ingressClassName | string | `""` | Ingress class for gRPC traffic. |
+| adas.grpcIngress.path | string | `"/"` | Path for gRPC traffic. |
+| adas.grpcIngress.pathType | string | `"Prefix"` | Path type for the ingress. |
+| adas.grpcIngress.serviceName | string | `""` | Override the backend service name. |
+| adas.grpcIngress.servicePort | string | `""` | Override the backend service port (name or number); defaults to 32010. |
+| adas.grpcIngress.tls | list | `[]` | TLS configuration for the gRPC ingress. |
 | adas.image.registry | string | `"ghcr.io"` |  |
 | adas.image.repository | string | `"epam/ai-dial-analytics"` |  |
 | adas.image.tag | string | `"0.23.0"` |  |
@@ -166,12 +180,6 @@ for additional settings available under each component alias.
 | enrichment.startupProbe.httpGet.path | string | `"/actuator/health/readiness"` |  |
 | enrichment.startupProbe.initialDelaySeconds | int | `15` |  |
 | extraDeploy | list | `[]` | Additional Kubernetes resources rendered by the umbrella chart. |
-| grpcIngress | object | `{"annotations":{},"enabled":false,"host":"","ingressClassName":"","tls":[]}` | Optional separate ingress for the ADAS gRPC service. |
-| grpcIngress.annotations | object | `{}` | Controller-specific annotations, such as a gRPC backend protocol. |
-| grpcIngress.enabled | bool | `false` | Enable the ADAS gRPC ingress. Configure a gRPC-capable controller and host. |
-| grpcIngress.host | string | `""` | Hostname for gRPC traffic; required when enabled. |
-| grpcIngress.ingressClassName | string | `""` | Ingress class for gRPC traffic. |
-| grpcIngress.tls | list | `[]` | TLS configuration for the gRPC ingress. |
 | mcp.commonLabels."app.kubernetes.io/component" | string | `"mcp"` |  |
 | mcp.containerPorts.http | int | `8000` |  |
 | mcp.customLivenessProbe.failureThreshold | int | `3` |  |
